@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One-Parent Wonders: The Secret Science of Super Crops</title>
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --secondary: #FFC107;
+            --accent: #2196F3;
+            --light: #F1F8E9;
+            --dark: #1B5E20;
+            --text: #212121;
+            --text-light: #757575;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 4px;
+        }
+        
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        h1, h2, h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-top: 2rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        
+        .card-img {
+            height: 200px;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary);
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        .interactive-box {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-container {
+            background-color: var(--light);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+        
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+        
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .quiz-option {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--accent);
+        }
+        
+        .quiz-option.selected {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .reference-list {
+            list-style-type: none;
+        }
+        
+        .reference-list li {
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .team-member {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .team-member img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            background-color: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary);
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--dark);
+                padding: 1rem;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0.5rem 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Plant icons */
+        .plant-icon {
+            font-size: 3rem;
+            margin-right: 1rem;
+        }
+        
+        /* Animation for pollination */
+        @keyframes pollinate {
+            0% { transform: translateX(0) translateY(0); }
+            50% { transform: translateX(100px) translateY(-20px); }
+            100% { transform: translateX(200px) translateY(0); }
+        }
+        
+        .pollination-demo {
+            height: 200px;
+            background-color: var(--light);
+            border-radius: 10px;
+            position: relative;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+        
+        .flower {
+            position: absolute;
+            font-size: 2rem;
+        }
+        
+        .flower.male {
+            left: 50px;
+            bottom: 50px;
+            color: #E91E63;
+        }
+        
+        .flower.female {
+            right: 50px;
+            bottom: 50px;
+            color: #3F51B5;
+        }
+        
+        .pollen {
+            position: absolute;
+            font-size: 1.5rem;
+            left: 70px;
+            bottom: 80px;
+            animation: pollinate 3s infinite;
+            color: #FFC107;
+        }
+        
+        /* Highlight box for important concepts */
+        .highlight {
+            background-color: var(--light);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <span>One-Parent Wonders</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" data-page="home">Home</a></li>
+                <li><a href="#" data-page="theory">Basic Theory</a></li>
+                <li><a href="#" data-page="single-reproduction">Single Reproduction</a></li>
+                <li><a href="#" data-page="selective-breeding">Selective Breeding</a></li>
+                <li><a href="#" data-page="farmers">Farmers' Knowledge</a></li>
+                <li><a href="#" data-page="conclusion">Conclusion</a></li>
+                <li><a href="#" data-page="references">References</a></li>
+                <li><a href="#" data-page="about">About Us</a></li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <h1>One-Parent Wonders: The Secret Science of Super Crops</h1>
+            <p>Welcome to an exciting journey into the world of plant reproduction! Discover how some plants can create offspring with just one parent and how farmers use this superpower to grow better crops.</p>
+            
+            <div class="interactive-box">
+                <h2>Did You Know?</h2>
+                <p>Some plants can have "babies" all by themselves through a process called self-pollination! Let's explore some examples:</p>
+            </div>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-img">🌺</div>
+                    <div class="card-content">
+                        <h3>Hibiscus</h3>
+                        <p>Hibiscus flowers contain both male and female organs, allowing them to self-pollinate. Farmers use this to develop plants with bigger flowers or new colors.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img">🌸</div>
+                    <div class="card-content">
+                        <h3>Orchids</h3>
+                        <p>Many orchids have unique self-pollination mechanisms to fertilize themselves without pollinators, ensuring seed production even in sparse environments.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img">🥜</div>
+                    <div class="card-content">
+                        <h3>Peanuts</h3>
+                        <p>Peanuts mostly self-pollinate within their closed flowers. Farmers use this to improve varieties with traits like drought resistance or higher yield.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img">🌾</div>
+                    <div class="card-content">
+                        <h3>Wheat</h3>
+                        <p>Wheat naturally self-pollinates, allowing farmers to select plants with superior qualities and propagate them reliably through generations.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img">🌼</div>
+                    <div class="card-content">
+                        <h3>Marigold</h3>
+                        <p>Marigolds can self-pollinate because their flowers contain both reproductive parts. Farmers select the best plants and use controlled self-pollination.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="btn" data-page="theory">Start Learning!</button>
+            </div>
+        </section>
+
+        <!-- Basic Theory Page -->
+        <section id="theory" class="page">
+            <h1>Basic Theory: Types of Reproduction</h1>
+            
+            <div class="interactive-box">
+                <h2>What is Reproduction?</h2>
+                <p>Reproduction is the biological process by which living organisms produce offspring, ensuring the continuation of their species.</p>
+            </div>
+            
+            <div class="card-container">
+                    <img src="asexualreproduction.webp" width = "550" height = "300">
+                    <div class="card-content">
+                        <h3>Asexual Reproduction</h3>
+                        <p>Involves only one parent and does not require the fusion of reproductive cells or gametes. The offspring are genetically identical clones.</p>
+                        <ul>
+                            <li>Binary fission: Cell splits into two identical cells</li>
+                            <li>Budding: New organism grows from a part of the parent</li>
+                            <li>Spore formation: Spores grow into new individuals</li>
+                        </ul>
+                        <p class="highlight">Allows rapid population growth but limits genetic diversity.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <img src="sexualreproduction.jpg" width = "450" height = "400">
+                    <div class="card-content">
+                        <h3>Sexual Reproduction</h3>
+                        <p>Involves the combination of genetic material from two parents through the fusion of male and female gametes.</p>
+                        <p>Offspring have a new, unique combination of genes, which is crucial for adaptability and evolution.</p>
+                        <p class="highlight">Many plants can self-fertilize through hermaphroditism, where a single individual has both reproductive organs.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-container">
+                <h2>Quick Check: What Have You Learned?</h2>
+                <div class="quiz-question">
+                    <p>1. Which type of reproduction produces genetically identical offspring?</p>
+                    <div class="quiz-options">
+                        <div class="quiz-option" data-correct="true">Asexual reproduction</div>
+                        <div class="quiz-option">Sexual reproduction</div>
+                        <div class="quiz-option">Both types</div>
+                        <div class="quiz-option">Neither</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p>2. What is an advantage of sexual reproduction?</p>
+                    <div class="quiz-options">
+                        <div class="quiz-option">Faster reproduction</div>
+                        <div class="quiz-option" data-correct="true">Genetic diversity</div>
+                        <div class="quiz-option">Less energy required</div>
+                        <div class="quiz-option">Simple process</div>
+                    </div>
+                </div>
+                
+                <button class="btn" id="check-answers">Check Answers</button>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn" data-page="single-reproduction">Next: How Plants Reproduce Alone</button>
+            </div>
+        </section>
+
+        <!-- Single Reproduction Page -->
+        <section id="single-reproduction" class="page">
+            <h1>How Can Plants Sexually Reproduce While They're Single?</h1>
+            
+            <div class="pollination-demo">
+            <img 
+            src = "plants3.png" width = "1200" height = "200">
+            </div>
+            
+            <p>Plants can sexually reproduce while they are single through a process called <strong>self-pollination</strong>. This occurs when pollen from the same flower or another flower on the same plant fertilizes the ovules.</p>
+            
+            <div class="highlight">
+                <h3>Key Terms:</h3>
+                <p><strong>Autogamy:</strong> Pollen travels to the stigma of the same flower</p>
+                <p><strong>Geitonogamy:</strong> Pollen moves between different flowers on the same plant</p>
+                <p><strong>Cleistogamy:</strong> Flowers that never open, ensuring automatic self-pollination</p>
+            </div>
+            
+            <h2>Why is Self-Pollination Useful?</h2>
+            <p>Self-pollination allows plants to reproduce in environments where pollinators like insects or wind are scarce. This ensures survival when cross-pollination isn't possible.</p>
+            
+            <div class="interactive-box">
+                <h3>Think About It!</h3>
+                <p>If you were a plant in a isolated area with few other plants around, what reproductive strategy would give you the best chance of survival?</p>
+            </div>
+            
+            <p>Although self-pollination limits genetic diversity compared to cross-pollination, it can be advantageous for plants living in isolated or extreme habitats.</p>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn" data-page="selective-breeding">Next: Selective Breeding</button>
+            </div>
+        </section>
+
+        <!-- Selective Breeding Page -->
+        <section id="selective-breeding" class="page">
+            <h1>Selective Breeding</h1>
+            
+            <p>Selective breeding, also known as <strong>artificial selection</strong>, is the process by which humans intentionally select plants or animals with desirable traits to reproduce, aiming to enhance those traits in future generations.</p>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-img">📊</div>
+                    <div class="card-content">
+                        <h3>The Process</h3>
+                        <ol>
+                            <li>Decide which traits are important</li>
+                            <li>Select parent plants that demonstrate these traits</li>
+                            <li>Breed them together</li>
+                            <li>Select the best offspring for further breeding</li>
+                            <li>Repeat over multiple generations</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img">✅</div>
+                    <div class="card-content">
+                        <h3>Benefits</h3>
+                        <ul>
+                            <li>Higher yields</li>
+                            <li>Disease resistance</li>
+                            <li>Improved taste or appearance</li>
+                            <li>Environmental adaptability</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img">⚠️</div>
+                    <div class="card-content">
+                        <h3>Drawbacks</h3>
+                        <ul>
+                            <li>Reduced genetic diversity</li>
+                            <li>Increased vulnerability to diseases</li>
+                            <li>Expression of harmful recessive traits</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="interactive-box">
+                <h2>Examples of Selective Breeding</h2>
+                <p><strong>Wheat:</strong> Bred to produce larger grains and higher yields</p>
+                <p><strong>Corn:</strong> Developed to be sweeter and more resistant to pests</p>
+                <p><strong>Apples:</strong> Selected for better taste, texture, and appearance</p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn" data-page="farmers">Next: How Farmers Use This Knowledge</button>
+            </div>
+        </section>
+
+        <!-- Farmers' Knowledge Page -->
+        <section id="farmers" class="page">
+            <h1>How Farmers Use Self-Pollination Knowledge</h1>
+            
+            <p>Farmers utilize the knowledge that some plants can sexually reproduce by self-pollination to perform selective breeding effectively.</p>
+            
+            <div class="highlight">
+                <h3>Why Self-Pollination Helps Farmers:</h3>
+                <p>Self-pollination enables farmers to maintain and propagate desirable traits within a plant population because the offspring are genetically similar but still retain some genetic variation due to meiosis.</p>
+            </div>
+            
+            <h2>Common Breeding Techniques</h2>
+            
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-img">🔍</div>
+                    <div class="card-content">
+                        <h3>Pure Line Selection</h3>
+                        <p>Individual plants with the best traits are selected, their seeds harvested separately, and their progeny tested and evaluated.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img">📦</div>
+                    <div class="card-content">
+                        <h3>Mass Selection</h3>
+                        <p>Seeds are collected from the best-performing plants to produce the next generation.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-img">📋</div>
+                    <div class="card-content">
+                        <h3>Pedigree Method</h3>
+                        <p>Detailed records of parent-offspring relationships are maintained to track inheritance of traits.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="interactive-box">
+                <h2>The Result</h2>
+                <p>By carefully selecting and breeding plants using these techniques, farmers harness the ability of single plants to reproduce sexually, accelerating the improvement of cultivated crops and ensuring consistent quality and productivity on farms.</p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn" data-page="conclusion">Next: Conclusion</button>
+            </div>
+        </section>
+
+        <!-- Conclusion Page -->
+        <section id="conclusion" class="page">
+            <h1>Conclusion & Summary</h1>
+            
+            <div class="highlight">
+                <h2>Key Takeaways</h2>
+                <p>Plants can reproduce sexually without needing two different parents through <strong>self-pollination</strong>.</p>
+                <p>In self-pollination, pollen from the male part (anther) of a flower lands on the female part (stigma) of the same flower or another flower on the same plant.</p>
+            </div>
+            
+            <h2>Why This Matters</h2>
+            <p>Because self-pollination keeps the plant's traits mostly the same, it helps farmers grow crops that have reliable, desirable qualities.</p>
+            
+            <p>Farmers use self-pollination to selectively breed plants by picking the best ones and carefully controlling their pollination. By growing plants from these selected seeds over several generations, they produce crops that have better yields, are stronger against diseases, or have better taste.</p>
+            
+            <div class="interactive-box">
+                <h2>Looking Forward</h2>
+                <p>This approach helps farmers improve plants while still using the natural ability of some plants to reproduce on their own, making farming more effective and productive for our growing world.</p>
+            </div>
+            
+            <div class="quiz-container">
+                <h2>Test Your Knowledge</h2>
+                <div class="quiz-question">
+                    <p>What is the main advantage of self-pollination for plants in isolated environments?</p>
+                    <div class="quiz-options">
+                        <div class="quiz-option">It creates more genetic diversity</div>
+                        <div class="quiz-option" data-correct="true">It allows reproduction without pollinators</div>
+                        <div class="quiz-option">It produces larger flowers</div>
+                        <div class="quiz-option">It makes plants grow faster</div>
+                    </div>
+                </div>
+                
+                <div class="quiz-question">
+                    <p>How do farmers benefit from self-pollinating plants?</p>
+                    <div class="quiz-options">
+                        <div class="quiz-option">They don't need to water them as much</div>
+                        <div class="quiz-option">The plants grow taller</div>
+                        <div class="quiz-option" data-correct="true">They can maintain desirable traits across generations</div>
+                        <div class="quiz-option">The flowers change color each year</div>
+                    </div>
+                </div>
+                
+                <button class="btn" id="check-answers-2">Check Answers</button>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn" data-page="references">View References</button>
+            </div>
+        </section>
+
+        <!-- References Page -->
+        <section id="references" class="page">
+            <h1>References</h1>
+            
+            <ul class="reference-list">
+                <li>Howell, L., Rogers, K., & Henderson, C. (2002). World of plants. EDC Pub.</li>
+                <li>Mader, S. S., & Windelspecht, M. (2012). Biology. McGraw-Hill Higher Education.</li>
+                <li>Mader, S. S., & Windelspecht, M. (2022). Human Biology. Mcgraw-Hill Education.</li>
+                <li>Spilsbury, R., & Spilsbury, L. (2008). Plant Parts. Capstone Classroom.</li>
+                <li>W Roy Pickering. (2006). Complete biology. Oxford University Press.</li>
+                <li>Boundless. (n.d.). Types of sexual and asexual reproduction. In General Biology (Boundless). LibreTexts. Retrieved August 3, 2025, from https://bio.libretexts.org/Bookshelves/Introductory_and_General_Biology/General_Biology_(Boundless)/43:_Animal_Reproduction_and_Development/43.01:_Reproduction_Methods/43.1B:_Types_of_Sexual_and_Asexual_Reproduction</li>
+                <li>BYJU'S. (n.d.). Asexual reproduction. BYJU'S. Retrieved August 3, 2025, from https://byjus.com/biology/asexual-reproduction/</li>
+                <li>TreeHugger. (2021, January 19). Animals that reproduce asexually. TreeHugger. Retrieved August 3, 2025, from https://www.treehugger.com/animals-that-reproduce-asexually-5112566</li>
+                <li>BBC Bitesize. (n.d.). Types of reproduction. BBC. Retrieved August 3, 2025, from https://www.bbc.co.uk/bitesize/guides/zykp34j/revision/1</li>
+                <li>Khan Academy. (n.d.). Types of reproduction review. Khan Academy. Retrieved August 3, 2025, from https://www.khanacademy.org/science/generations-old-and-new/x74478e8d979438e2:reproduction/x74478e8d979438e2:sexual-reproduction/a/hs-types-of-reproduction-review</li>
+                <li>Hughes, C. (2017). One-parent or nearly so: Sexual reproduction. In Understanding reproduction. Cambridge University Press. Retrieved August 3, 2025, from https://www.cambridge.org/core/books/understanding-reproduction/oneparent-or-nearly-so-sexual-reproduction/0C9DA544D464CC54EA82AFFF84F0EBEA</li>
+                <li>Expii. (n.d.). Reproduce: Asexual and sexual characteristics of life. Expii. Retrieved August 3, 2025, from https://www.expii.com/t/reproduce-asexual-and-sexual-characteristics-of-life-10030</li>
+                <li>Image by: Online College Learning, SaveMyExams</li>
+            </ul>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn" data-page="about">Meet Our Team</button>
+            </div>
+        </section>
+
+        <!-- About Us Page -->
+        <section id="about" class="page">
+            <h1>About Our Team</h1>
+            
+            <div class="team-container">
+                <div class="team-member">
+                    <img src = "christophertrekking.jpg">
+                    <div>👨‍💻</div>
+                    <h3>Christopher Setiawan</h3>
+                    <p>Planner, Researcher, Website Coder</p>
+                </div>
+                
+                <div class="team-member">
+                    <img src = "nathanedward.jpg">
+                    <div>🧑‍🔬</div>
+                    <h3>Nathan Edward</h3>
+                    <p>Researcher, Website Coder</p>
+                </div>
+                
+                <div class="team-member">
+                    <img src = "lorenzogrant.jpg">
+                    <div>👨‍🎨</div>
+                    <h3>Lorenzo Grant</h3>
+                    <p>Researcher, Website Designer</p>
+                </div>
+            </div>
+            
+            <div class="interactive-box">
+                <h2>Our Mission</h2>
+                <p>We created this website to make biology engaging and accessible for teenagers. We believe that understanding how plants reproduce helps us appreciate the science behind our food and environment.</p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <button class="btn" data-page="home">Back to Home</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 One-Parent Wonders | Biology Education Website</p>
+        <p>Website are generated by Deepseek AI, for educational purpose only.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation functionality
+            const navLinks = document.querySelectorAll('.nav-links a, .btn[data-page]');
+            const pages = document.querySelectorAll('.page');
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-links');
+            
+            // Handle navigation clicks
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // Hide all pages
+                    pages.forEach(page => {
+                        page.classList.remove('active');
+                    });
+                    
+                    // Show target page
+                    document.getElementById(targetPage).classList.add('active');
+                    
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                    
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Mobile menu toggle
+            hamburger.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+            
+            // Quiz functionality
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            const checkAnswersBtn = document.getElementById('check-answers');
+            const checkAnswersBtn2 = document.getElementById('check-answers-2');
+            
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from siblings
+                    const siblings = this.parentElement.querySelectorAll('.quiz-option');
+                    siblings.forEach(sib => sib.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                });
+            });
+            
+            function checkAnswers(quizContainer) {
+                const questions = quizContainer.querySelectorAll('.quiz-question');
+                let correctCount = 0;
+                
+                questions.forEach(question => {
+                    const selectedOption = question.querySelector('.quiz-option.selected');
+                    
+                    if (selectedOption && selectedOption.getAttribute('data-correct') === 'true') {
+                        correctCount++;
+                        selectedOption.style.backgroundColor = '#4CAF50';
+                    } else if (selectedOption) {
+                        selectedOption.style.backgroundColor = '#F44336';
+                        // Highlight correct answer
+                        const correctOption = question.querySelector('.quiz-option[data-correct="true"]');
+                        if (correctOption) {
+                            correctOption.style.backgroundColor = '#4CAF50';
+                        }
+                    }
+                });
+                
+                alert(`You got ${correctCount} out of ${questions.length} correct!`);
+            }
+            
+            if (checkAnswersBtn) {
+                checkAnswersBtn.addEventListener('click', function() {
+                    checkAnswers(this.parentElement);
+                });
+            }
+            
+            if (checkAnswersBtn2) {
+                checkAnswersBtn2.addEventListener('click', function() {
+                    checkAnswers(this.parentElement);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
